@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>大同分隊超勤計算 v1.0.2</title>
+<title>大同分隊超勤計算 v1.0.3</title>
 <style>
 /* 使用系統內建字型，無需網路載入 */
 
@@ -412,8 +412,8 @@ footer {
   <div class="unit-tag">臺北市消防局 · 第四大隊 · 大同分隊</div>
   <h1>🚒 超勤計算系統</h1>
   <div class="version-row">
-    <span class="version">v1.0.2</span>
-    <span class="ver-date">115年 · 僅供參考</span>
+    <span class="version">v1.0.3</span>
+    <span class="ver-date">116年 · 僅供參考</span>
   </div>
 </div>
 
@@ -427,12 +427,12 @@ footer {
       <select id="year" onchange="calc()">
         <option value="113">113年</option>
         <option value="114">114年</option>
-        <option value="115" selected>115年</option>
-        <option value="116">116年</option>
+        <option value="115">115年</option>
+        <option value="116" selected>116年</option>
       </select>
       <select id="month" onchange="calc()">
-        <option value="1">1月</option><option value="2">2月</option>
-        <option value="3">3月</option><option value="4" selected>4月</option>
+        <option value="1" selected>1月</option><option value="2">2月</option>
+        <option value="3">3月</option><option value="4">4月</option>
         <option value="5">5月</option><option value="6">6月</option>
         <option value="7">7月</option><option value="8">8月</option>
         <option value="9">9月</option><option value="10">10月</option>
@@ -666,7 +666,7 @@ footer {
   </div>
 </div>
 
-<footer>// 大同分隊超勤計算系統 v1.0.2 · 僅供參考，實際以人事單位計算為準</footer>
+<footer>// 大同分隊超勤計算系統 v1.0.3 · 僅供參考，實際以人事單位計算為準</footer>
 
 <script>
 var currentShift = 'jia';
@@ -698,7 +698,9 @@ function getWorkdays(rocYear, month) {
     2024: ['1/1','2/8','2/9','2/12','2/13','2/14','2/28','4/4','4/5','6/10','9/17','10/10'],
     2025: ['1/1','1/27','1/28','1/29','1/30','1/31','2/28','4/3','4/4','5/30','9/29','10/6','10/10','10/24'],
     2026: ['1/1','1/27','2/16','2/17','2/18','2/19','2/20','2/27','4/3','4/6','5/1','6/19','9/25','9/29','10/9','10/26','12/25'],
-    2027: ['1/1','2/15','2/16','2/17','2/18','2/19','2/28','4/4','4/5','6/18','10/1','10/10'],
+    // 2027年（116年）假日依行政院人事行政總處「116年政府行政機關辦公日曆表」，
+    // 僅列平日放假日（六、日已由 getWorkdays 排除）；全年放假共121天。
+    2027: ['1/1','2/4','2/5','2/8','2/9','2/10','3/1','4/5','4/6','4/30','6/9','9/15','9/28','10/11','10/25','12/24','12/31'],
   };
   var holidays = HOLIDAYS[adYear] || ['1/1','2/28','4/4','10/10'];
   var dim = new Date(adYear, month, 0).getDate();
