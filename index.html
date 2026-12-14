@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>大同分隊超勤計算 v1.2.0</title>
+<title>大同分隊超勤計算 v1.2.1</title>
 <style>
 /* 使用系統內建字型，無需網路載入 */
 
@@ -470,7 +470,7 @@ footer{color:#c9b8a3 !important}
   <div class="unit-tag">臺北市消防局 · 第四大隊 · 大同分隊</div>
   <h1>🚒 超勤計算系統</h1>
   <div class="version-row">
-    <span class="version">v1.2.0</span>
+    <span class="version">v1.2.1</span>
     <span class="ver-date">116年 · 僅供參考</span>
   </div>
 </div>
@@ -614,7 +614,7 @@ footer{color:#c9b8a3 !important}
 
   <div class="form-row">
     <span class="form-label">白宿
-      <span class="hint">應服勤 −8hr／天，當日服勤 13hr</span>
+      <span class="hint">月請假時數 +12hr／天，當日服勤 13hr</span>
     </span>
     <div class="form-controls">
       <div class="stepper">
@@ -753,7 +753,7 @@ footer{color:#c9b8a3 !important}
     <span class="bd-val minus" id="bd_leaveLO">—</span>
   </div>
   <div class="bd-row">
-    <span class="bd-label">減：白宿（<span id="bd_dodays">—</span>天 × 8hr）</span>
+    <span class="bd-label">減：白宿（<span id="bd_dodays">—</span>天 × 12hr）</span>
     <span class="bd-val minus" id="bd_leaveDO">—</span>
   </div>
   <div class="bd-row">
@@ -777,7 +777,7 @@ footer{color:#c9b8a3 !important}
   </div>
 </div>
 
-<footer>// 大同分隊超勤計算系統 v1.2.0 · 僅供參考，實際以人事單位計算為準</footer>
+<footer>// 大同分隊超勤計算系統 v1.2.1 · 僅供參考，實際以人事單位計算為準</footer>
 
 <script>
 var currentShift = 'jia';
@@ -860,7 +860,7 @@ function calc() {
   var normalDays = Math.max(0, workDays - overnightDays - leaveOvernightDays - dayOvernightDays);
   var actualService = normalDays * dailyWork + overnightDays * 10 + leaveOvernightDays * 10 + dayOvernightDays * 13 + otherHours;
 
-  var leaveHours  = annualLeave * 8 + compLeave * 12 + leaveOvernightDays * 12 + dayOvernightDays * 8;
+  var leaveHours  = annualLeave * 8 + compLeave * 12 + leaveOvernightDays * 12 + dayOvernightDays * 12;
   var civilDays   = getWorkdays(year, month);
   var civilHours  = civilDays * 8;
   var legalService = civilHours - leaveHours;
@@ -907,7 +907,7 @@ function calc() {
   setText('bd_lodays',     leaveOvernightDays);
   setText('bd_leaveLO',    leaveOvernightDays > 0 ? '−' + (leaveOvernightDays*12) + ' hr' : '0');
   setText('bd_dodays',     dayOvernightDays);
-  setText('bd_leaveDO',    dayOvernightDays > 0 ? '−' + (dayOvernightDays*8) + ' hr' : '0');
+  setText('bd_leaveDO',    dayOvernightDays > 0 ? '−' + (dayOvernightDays*12) + ' hr' : '0');
   setText('bd_legal',      legalService + ' hr');
   setText('bd_aot',        actualOT + ' hr');
   setText('bd_cap',        '⌈19000÷' + hourlyRate + '⌉ = ' + maxHours + ' hr');
