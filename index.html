@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>大同分隊超勤計算 v1.2.1</title>
+<title>大同分隊超勤計算 v1.3.0</title>
 <style>
 /* 使用系統內建字型，無需網路載入 */
 
@@ -470,7 +470,7 @@ footer{color:#c9b8a3 !important}
   <div class="unit-tag">臺北市消防局 · 第四大隊 · 大同分隊</div>
   <h1>🚒 超勤計算系統</h1>
   <div class="version-row">
-    <span class="version">v1.2.1</span>
+    <span class="version">v1.3.0</span>
     <span class="ver-date">116年 · 僅供參考</span>
   </div>
 </div>
@@ -521,7 +521,7 @@ footer{color:#c9b8a3 !important}
     <div class="form-controls">
       <div class="stepper">
         <button onclick="adj('restHours',-1)">−</button>
-        <input type="number" id="restHours" value="3" min="0" max="23" oninput="calc()">
+        <input type="number" id="restHours" value="2" min="0" max="23" oninput="calc()">
         <button onclick="adj('restHours',1)">＋</button>
       </div>
       <span class="unit-label">hr</span>
@@ -586,7 +586,7 @@ footer{color:#c9b8a3 !important}
 
   <div class="form-row">
     <span class="form-label">休息外宿
-      <span class="hint">應服勤不扣，當日服勤 10hr</span>
+      <span class="hint">應服勤 −12hr／天，當日服勤 12hr</span>
     </span>
     <div class="form-controls">
       <div class="stepper">
@@ -600,7 +600,7 @@ footer{color:#c9b8a3 !important}
 
   <div class="form-row">
     <span class="form-label">請外宿
-      <span class="hint">應服勤 −12hr／天，當日服勤 10hr</span>
+      <span class="hint">應服勤 −12hr／天，當日服勤 12hr</span>
     </span>
     <div class="form-controls">
       <div class="stepper">
@@ -614,7 +614,7 @@ footer{color:#c9b8a3 !important}
 
   <div class="form-row">
     <span class="form-label">白宿
-      <span class="hint">月請假時數 +12hr／天，當日服勤 13hr</span>
+      <span class="hint">月請假時數 +9hr／天，當日服勤 13hr</span>
     </span>
     <div class="form-controls">
       <div class="stepper">
@@ -714,11 +714,11 @@ footer{color:#c9b8a3 !important}
     <span class="bd-val" id="bd_workCalc">—</span>
   </div>
   <div class="bd-row">
-    <span class="bd-label">休息外宿天（服勤 10hr／天）</span>
+    <span class="bd-label">休息外宿天（服勤 12hr／天）</span>
     <span class="bd-val" id="bd_overnight">—</span>
   </div>
   <div class="bd-row">
-    <span class="bd-label">請外宿天（服勤 10hr／天）</span>
+    <span class="bd-label">請外宿天（服勤 12hr／天）</span>
     <span class="bd-val" id="bd_leaveOvernight">—</span>
   </div>
   <div class="bd-row">
@@ -749,11 +749,15 @@ footer{color:#c9b8a3 !important}
     <span class="bd-val minus" id="bd_leaveC">—</span>
   </div>
   <div class="bd-row">
+    <span class="bd-label">減：休息外宿（<span id="bd_odays">—</span>天 × 12hr）</span>
+    <span class="bd-val minus" id="bd_leaveO">—</span>
+  </div>
+  <div class="bd-row">
     <span class="bd-label">減：請外宿（<span id="bd_lodays">—</span>天 × 12hr）</span>
     <span class="bd-val minus" id="bd_leaveLO">—</span>
   </div>
   <div class="bd-row">
-    <span class="bd-label">減：白宿（<span id="bd_dodays">—</span>天 × 12hr）</span>
+    <span class="bd-label">減：白宿（<span id="bd_dodays">—</span>天 × 9hr）</span>
     <span class="bd-val minus" id="bd_leaveDO">—</span>
   </div>
   <div class="bd-row">
@@ -777,7 +781,7 @@ footer{color:#c9b8a3 !important}
   </div>
 </div>
 
-<footer>// 大同分隊超勤計算系統 v1.2.1 · 僅供參考，實際以人事單位計算為準</footer>
+<footer>// 大同分隊超勤計算系統 v1.3.0 · 僅供參考，實際以人事單位計算為準</footer>
 
 <script>
 var currentShift = 'jia';
@@ -858,9 +862,9 @@ function calc() {
   var workDays  = Math.max(0, shiftDays - leaveDays);
   var dailyWork = 24 - restHours;
   var normalDays = Math.max(0, workDays - overnightDays - leaveOvernightDays - dayOvernightDays);
-  var actualService = normalDays * dailyWork + overnightDays * 10 + leaveOvernightDays * 10 + dayOvernightDays * 13 + otherHours;
+  var actualService = normalDays * dailyWork + overnightDays * 12 + leaveOvernightDays * 12 + dayOvernightDays * 13 + otherHours;
 
-  var leaveHours  = annualLeave * 8 + compLeave * 12 + leaveOvernightDays * 12 + dayOvernightDays * 12;
+  var leaveHours  = annualLeave * 8 + compLeave * 12 + overnightDays * 12 + leaveOvernightDays * 12 + dayOvernightDays * 9;
   var civilDays   = getWorkdays(year, month);
   var civilHours  = civilDays * 8;
   var legalService = civilHours - leaveHours;
@@ -893,8 +897,8 @@ function calc() {
   setText('bd_normalDays', normalDays);
   setText('bd_daily',      dailyWork);
   setText('bd_workCalc',   normalDays + ' × ' + dailyWork + ' = ' + (normalDays*dailyWork) + ' hr');
-  setText('bd_overnight',  overnightDays > 0 ? overnightDays + ' × 10 = ' + (overnightDays*10) + ' hr' : '0');
-  setText('bd_leaveOvernight', leaveOvernightDays > 0 ? leaveOvernightDays + ' × 10 = ' + (leaveOvernightDays*10) + ' hr' : '0');
+  setText('bd_overnight',  overnightDays > 0 ? overnightDays + ' × 12 = ' + (overnightDays*12) + ' hr' : '0');
+  setText('bd_leaveOvernight', leaveOvernightDays > 0 ? leaveOvernightDays + ' × 12 = ' + (leaveOvernightDays*12) + ' hr' : '0');
   setText('bd_dayOvernight', dayOvernightDays > 0 ? dayOvernightDays + ' × 13 = ' + (dayOvernightDays*13) + ' hr' : '0');
   setText('bd_other',      (otherHours>=0?'+':'') + otherHours + ' hr');
   setText('bd_actual',     actualService + ' hr');
@@ -904,10 +908,12 @@ function calc() {
   setText('bd_leaveA',     annualLeave > 0 ? '−' + (annualLeave*8)  + ' hr' : '0');
   setText('bd_cdays2',     compLeave);
   setText('bd_leaveC',     compLeave   > 0 ? '−' + (compLeave*12)   + ' hr' : '0');
+  setText('bd_odays',      overnightDays);
+  setText('bd_leaveO',     overnightDays > 0 ? '−' + (overnightDays*12) + ' hr' : '0');
   setText('bd_lodays',     leaveOvernightDays);
   setText('bd_leaveLO',    leaveOvernightDays > 0 ? '−' + (leaveOvernightDays*12) + ' hr' : '0');
   setText('bd_dodays',     dayOvernightDays);
-  setText('bd_leaveDO',    dayOvernightDays > 0 ? '−' + (dayOvernightDays*12) + ' hr' : '0');
+  setText('bd_leaveDO',    dayOvernightDays > 0 ? '−' + (dayOvernightDays*9) + ' hr' : '0');
   setText('bd_legal',      legalService + ' hr');
   setText('bd_aot',        actualOT + ' hr');
   setText('bd_cap',        '⌈19000÷' + hourlyRate + '⌉ = ' + maxHours + ' hr');
