@@ -419,77 +419,56 @@ footer {
 .copy-btn:active{background:rgba(0,240,255,0.3)}
 
 /* ── 輕鬆小品主題覆寫 ── */
-:root{
+html[data-theme="light"]{
   --pink:#ff7a59; --blue:#2bb3a3; --purple:#8b7fd4;
   --bg:#fdf6ec; --bg2:#ffffff; --bg3:#fff4e0;
   --text:#4a4038; --muted:#a89a8a; --gold:#f2a93b; --green:#3fae6a;
 }
-body{background:linear-gradient(180deg,#fdf6ec,#fdeede);background-image:none;color:var(--text)}
-.header::after{background:linear-gradient(90deg,#ffb199,#ffd9a0,transparent);height:3px;border-radius:2px}
-.unit-tag{color:#e08a5a;font-family:var(--sans);letter-spacing:0.12em}
-h1{background:linear-gradient(90deg,#ff7a59,#f2a93b);-webkit-background-clip:text;background-clip:text}
-.version{color:#ff7a59;border-color:#ffc4b2;text-shadow:none;box-shadow:none;border-radius:999px;background:#fff1ea;font-family:var(--sans)}
-.ver-date{color:var(--muted);font-family:var(--sans)}
-.section{background:#ffffff;border:1px solid #f3e3d3;border-radius:18px;box-shadow:0 4px 14px rgba(242,169,59,0.10)}
-.section::before{background:linear-gradient(180deg,#ffb199,#ffd9a0);width:5px;border-radius:3px}
-.section-title{color:#e08a5a;text-shadow:none;font-family:var(--sans);font-size:0.8rem;letter-spacing:0.1em}
-select{background:#fff8ef;border:1px solid #f0dcc4;color:#c96f3f;text-shadow:none;border-radius:10px;font-family:var(--sans)}
-select:focus{border-color:#ffb199;box-shadow:0 0 0 3px rgba(255,177,153,0.25)}
-.shift-btn{background:#fff8ef !important;border:1px solid #f0dcc4 !important;color:#a89a8a !important;border-radius:999px !important;text-shadow:none !important;box-shadow:none !important}
-.shift-btn.active{background:linear-gradient(90deg,#ff7a59,#f2a93b) !important;color:#fff !important;border-color:transparent !important}
-.stepper{background:#fff8ef;border:1px solid #f0dcc4;border-radius:999px}
-.stepper button{color:#e08a5a}
-.stepper button:hover{color:#ff7a59;background:rgba(255,177,153,0.15)}
-.stepper input{color:var(--text);background:transparent}
-.result-card{background:#ffffff !important;border:1px solid #f3e3d3 !important;border-radius:16px !important;box-shadow:0 4px 14px rgba(242,169,59,0.08)}
-.result-card .label{color:var(--muted) !important}
-.result-card .value{color:#4a4038 !important;text-shadow:none !important}
-.result-card.pink .value{color:#ff7a59 !important}
-.result-card.blue .value{color:#2bb3a3 !important}
-.result-card.green .value{color:#3fae6a !important}
-.progress-section{background:#ffffff;border:1px solid #f3e3d3;border-radius:16px}
-.progress-bar{background:#f7ead9 !important}
-.progress-fill{background:linear-gradient(90deg,#ffb199,#f2a93b) !important;box-shadow:none !important}
-.pay-card{background:linear-gradient(135deg,#fff1ea,#fff8e6) !important;border:1px solid #ffd9a0 !important;border-radius:20px !important;box-shadow:0 6px 18px rgba(242,169,59,0.15)}
-.pay-card .amount{color:#f28c3b !important;text-shadow:none !important}
-.pay-card .label,.pay-card .note{color:#a89a8a !important}
-.breakdown{background:#ffffff;border:1px solid #f3e3d3;border-radius:18px}
-.breakdown-title{color:#e08a5a !important}
-.bd-label{color:#6b5d4f !important}
-.bd-val{color:#4a4038 !important}
-.bd-val.minus{color:#ff7a59 !important}
-.bd-val.total{color:#f28c3b !important}
-.bd-val.higreen{color:#3fae6a !important}
-.bd-divider{border-color:#f3e3d3 !important}
-.sticky-bar{background:rgba(255,251,244,0.94);border:1px solid #ffd9a0;box-shadow:0 6px 18px rgba(242,169,59,0.18)}
-.sticky-bar .sb-label{color:#a89a8a}
-.sticky-bar .sb-pay{color:#f28c3b}
-.sticky-bar .sb-ot{color:#6b5d4f}
-.copy-btn{background:#fff1ea;border:1px solid #ffc4b2;color:#e06a45}
-.copy-btn:active{background:#ffe3d6}
-footer{color:#c9b8a3 !important}
+html[data-theme="light"] body{background:linear-gradient(180deg,#fdf6ec,#fdeede);background-image:none;color:var(--text)}
+html[data-theme="light"] .header::after{background:linear-gradient(90deg,#ffb199,#ffd9a0,transparent);height:3px;border-radius:2px}
+html[data-theme="light"] .unit-tag{color:#e08a5a;font-family:var(--sans);letter-spacing:0.12em}
+html[data-theme="light"] h1{background:linear-gradient(90deg,#ff7a59,#f2a93b);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .version{color:#ff7a59;border-color:#ffc4b2;text-shadow:none;box-shadow:none;border-radius:999px;background:#fff1ea;font-family:var(--sans)}
+html[data-theme="light"] .ver-date{color:var(--muted);font-family:var(--sans)}
+html[data-theme="light"] .section{background:#ffffff;border:1px solid #f3e3d3;border-radius:18px;box-shadow:0 4px 14px rgba(242,169,59,0.10)}
+html[data-theme="light"] .section::before{background:linear-gradient(180deg,#ffb199,#ffd9a0);width:5px;border-radius:3px}
+html[data-theme="light"] .section-title{color:#e08a5a;text-shadow:none;font-family:var(--sans);font-size:0.8rem;letter-spacing:0.1em}
+html[data-theme="light"] select{background:#fff8ef;border:1px solid #f0dcc4;color:#c96f3f;text-shadow:none;border-radius:10px;font-family:var(--sans)}
+html[data-theme="light"] select:focus{border-color:#ffb199;box-shadow:0 0 0 3px rgba(255,177,153,0.25)}
+html[data-theme="light"] .shift-btn{background:#fff8ef !important;border:1px solid #f0dcc4 !important;color:#a89a8a !important;border-radius:999px !important;text-shadow:none !important;box-shadow:none !important}
+html[data-theme="light"] .shift-btn.active{background:linear-gradient(90deg,#ff7a59,#f2a93b) !important;color:#fff !important;border-color:transparent !important}
+html[data-theme="light"] .stepper{background:#fff8ef;border:1px solid #f0dcc4;border-radius:999px}
+html[data-theme="light"] .stepper button{color:#e08a5a}
+html[data-theme="light"] .stepper button:hover{color:#ff7a59;background:rgba(255,177,153,0.15)}
+html[data-theme="light"] .stepper input{color:var(--text);background:transparent}
+html[data-theme="light"] .result-card{background:#ffffff !important;border:1px solid #f3e3d3 !important;border-radius:16px !important;box-shadow:0 4px 14px rgba(242,169,59,0.08)}
+html[data-theme="light"] .result-card .label{color:var(--muted) !important}
+html[data-theme="light"] .result-card .value{color:#4a4038 !important;text-shadow:none !important}
+html[data-theme="light"] .result-card.pink .value{color:#ff7a59 !important}
+html[data-theme="light"] .result-card.blue .value{color:#2bb3a3 !important}
+html[data-theme="light"] .result-card.green .value{color:#3fae6a !important}
+html[data-theme="light"] .progress-section{background:#ffffff;border:1px solid #f3e3d3;border-radius:16px}
+html[data-theme="light"] .progress-bar{background:#f7ead9 !important}
+html[data-theme="light"] .progress-fill{background:linear-gradient(90deg,#ffb199,#f2a93b) !important;box-shadow:none !important}
+html[data-theme="light"] .pay-card{background:linear-gradient(135deg,#fff1ea,#fff8e6) !important;border:1px solid #ffd9a0 !important;border-radius:20px !important;box-shadow:0 6px 18px rgba(242,169,59,0.15)}
+html[data-theme="light"] .pay-card .amount{color:#f28c3b !important;text-shadow:none !important}
+html[data-theme="light"] .pay-card .label, html[data-theme="light"] .pay-card .note{color:#a89a8a !important}
+html[data-theme="light"] .breakdown{background:#ffffff;border:1px solid #f3e3d3;border-radius:18px}
+html[data-theme="light"] .breakdown-title{color:#e08a5a !important}
+html[data-theme="light"] .bd-label{color:#6b5d4f !important}
+html[data-theme="light"] .bd-val{color:#4a4038 !important}
+html[data-theme="light"] .bd-val.minus{color:#ff7a59 !important}
+html[data-theme="light"] .bd-val.total{color:#f28c3b !important}
+html[data-theme="light"] .bd-val.higreen{color:#3fae6a !important}
+html[data-theme="light"] .bd-divider{border-color:#f3e3d3 !important}
+html[data-theme="light"] .sticky-bar{background:rgba(255,251,244,0.94);border:1px solid #ffd9a0;box-shadow:0 6px 18px rgba(242,169,59,0.18)}
+html[data-theme="light"] .sticky-bar .sb-label{color:#a89a8a}
+html[data-theme="light"] .sticky-bar .sb-pay{color:#f28c3b}
+html[data-theme="light"] .sticky-bar .sb-ot{color:#6b5d4f}
+html[data-theme="light"] .copy-btn{background:#fff1ea;border:1px solid #ffc4b2;color:#e06a45}
+html[data-theme="light"] .copy-btn:active{background:#ffe3d6}
+html[data-theme="light"] footer{color:#c9b8a3 !important}
 
-/* ── LIGHT MODE ── */
-html[data-theme="light"] {
-  --pink:   #D81B60;
-  --blue:   #00838F;
-  --purple: #6A1B9A;
-  --bg:     #F4F6FB;
-  --bg2:    #FFFFFF;
-  --bg3:    #E9EEF6;
-  --text:   #1A1A2E;
-  --muted:  #5A5A7A;
-  --gold:   #B8860B;
-  --green:  #007A4D;
-}
-html[data-theme="light"] body {
-  background-image:
-    linear-gradient(rgba(0,131,143,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,131,143,0.05) 1px, transparent 1px);
-}
-html[data-theme="light"] .version-badge,
-html[data-theme="light"] .result-value,
-html[data-theme="light"] .stepper .val { text-shadow: none; }
 .theme-toggle {
   position: absolute; top: 0; right: 0;
   background: var(--bg3); color: var(--text);
