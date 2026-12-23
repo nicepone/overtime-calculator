@@ -468,11 +468,41 @@ select:focus{border-color:#ffb199;box-shadow:0 0 0 3px rgba(255,177,153,0.25)}
 .copy-btn{background:#fff1ea;border:1px solid #ffc4b2;color:#e06a45}
 .copy-btn:active{background:#ffe3d6}
 footer{color:#c9b8a3 !important}
+
+/* ── LIGHT MODE ── */
+html[data-theme="light"] {
+  --pink:   #D81B60;
+  --blue:   #00838F;
+  --purple: #6A1B9A;
+  --bg:     #F4F6FB;
+  --bg2:    #FFFFFF;
+  --bg3:    #E9EEF6;
+  --text:   #1A1A2E;
+  --muted:  #5A5A7A;
+  --gold:   #B8860B;
+  --green:  #007A4D;
+}
+html[data-theme="light"] body {
+  background-image:
+    linear-gradient(rgba(0,131,143,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,131,143,0.05) 1px, transparent 1px);
+}
+html[data-theme="light"] .version-badge,
+html[data-theme="light"] .result-value,
+html[data-theme="light"] .stepper .val { text-shadow: none; }
+.theme-toggle {
+  position: absolute; top: 0; right: 0;
+  background: var(--bg3); color: var(--text);
+  border: 1px solid var(--muted); border-radius: 20px;
+  padding: 6px 14px; font-size: 14px; cursor: pointer;
+  font-family: var(--sans);
+}
 </style>
 </head>
 <body>
 
 <div class="header">
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀️ 日間</button>
   <div class="unit-tag">臺北市消防局 · 第四大隊 · 大同分隊</div>
   <h1>🚒 超勤計算系統</h1>
   <div class="version-row">
@@ -974,6 +1004,28 @@ function fallbackCopy(txt){
   document.getElementById('btn-yi').className  = 'shift-btn' + (currentShift==='yi' ?' active':'');
 })();
 calc();
+</script>
+
+<script>
+// 日夜間模式：預設跟隨系統，手動切換後記住選擇
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('ot-theme'); } catch(e){}
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  applyTheme(theme);
+})();
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = theme === 'light' ? '🌙 夜間' : '☀️ 日間';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F6FB' : '#050510');
+}
+function toggleTheme(){
+  var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  try { localStorage.setItem('ot-theme', next); } catch(e){}
+}
 </script>
 </body>
 </html>
