@@ -19,3 +19,6 @@ Light cozy theme, remembers settings, defaults to current month, sticky result b
 
 V1.3.2 (2026-12-23)
 PWA home-screen support (manifest + neon clock icons, standalone display). Day/night mode toggle: warm light theme by day, neon cyberpunk dark theme by night, follows phone system by default and remembers manual choice. 請外宿 renamed to 補休外宿. 119消防節 (Jan 19) added as a firefighter holiday: January office hours reduced by 8.
+
+V1.3.3 (2026-12-23)
+Remembers selected year and month (previously always reset to current month on open).
