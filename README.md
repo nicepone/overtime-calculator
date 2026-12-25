@@ -22,3 +22,6 @@ PWA home-screen support (manifest + neon clock icons, standalone display). Day/n
 
 V1.3.3 (2026-12-23)
 Remembers selected year and month (previously always reset to current month on open).
+
+V1.3.4 (2026-12-25)
+116年超勤服勤上限邏輯：服勤上限＝辦公時數+112（最高288小時），超勤時數上限112小時，春節月+60（116年2月為168小時）。
